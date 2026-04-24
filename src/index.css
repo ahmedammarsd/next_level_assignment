@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+html {
+  font-family: "Open Sans", sans-serif;
+}
+/* Tods Container */
+.todos-container {
+  width: 90%;
+  height: 100px;
+  margin: 50px auto;
+  padding: 10px 50px;
+}
+
+/* Custom Loading */
+.loader-container {
+  padding: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pluse {
+  width: 100px;
+  height: 100px;
+  color: #3498db;
+  border: 4px solid #f3f3f3;
+  border-radius: 50%;
+  animation: opacity 1s linear infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes opacity {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.error-card {
+  border: 1px solid red;
+  padding: 30px;
+  color: red;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.error-card button {
+  width: 150px;
+  height: 50px;
+  border-radius: 20px;
+  background-color: #ec28288b;
+  border-color: red;
+}
+input[type="text"] {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 15px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box; /* Ensures padding doesn't affect width */
+  font-size: 16px;
+  transition: border-color 0.3s ease-in-out;
+}
+
+input[type="text"]:focus {
+  border-color: #4a90e2; /* Modern blue highlight */
+  outline: none; /* Removes default browser outline */
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.2);
+}
+
+.status-todos {
+  display: flex;
+  gap: 10px;
+  margin: 10px auto;
+}
+
+.status-todos div {
+  cursor: pointer;
+}
+
+/* todo card */
+.todo-card {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #edf2f7;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  margin-bottom: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.todo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.todo-checkbox-wrapper {
+  margin-right: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.todo-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #4a90e2;
+}
+
+.todo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.todo-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.todo-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2d3748;
+  line-height: 1.4;
+}
+
+/* Styles for completed tasks */
+.todo-card.is-completed {
+  background-color: #f7fafc;
+  border-color: #e2e8f0;
+}
+
+.todo-card.is-completed .todo-title {
+  text-decoration: line-through;
+  color: #a0aec0;
+}
+
+/* Styles specifically for small screens */
+@media screen and (max-width: 600px) {
+  .todos-container {
+    width: 100%;
+    padding: 10px 20px;
+  }
+}
