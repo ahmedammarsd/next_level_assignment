@@ -7,6 +7,7 @@ import TodoCard from "./TodoCard";
 import { useDebounce } from "../hooks/useDebounce";
 import CustomInput from "./CustomInput";
 import { apiTodos } from "../constant";
+import TodosStatus from "./TodosStatus";
 
 const Todos = () => {
   const { data, status, error, retryFunction } = useFetch<TodoType[]>(apiTodos);
@@ -38,28 +39,17 @@ const ListTodos = ({ data }: { data: TodoType[] }) => {
   }, [todoStatus, data]);
   // Use useMemo to filter data only when the debouncedQuery changes
   const filteredData = useMemo(() => {
-    return filterDataWithStatus?.filter((todo) =>
-      todo.title.toLowerCase().includes(debouncedFilter.toLowerCase()),
+    return filterDataWithStatus?.filter(
+      (todo) =>
+        todo.title.toLowerCase().includes(debouncedFilter.toLowerCase()) ||
+        todo.id == parseInt(debouncedFilter),
     );
   }, [debouncedFilter, filterDataWithStatus]);
   return (
     <div className="todos-container">
       <h2>Tasks</h2>
       <CustomInput onChange={(e) => setFilter(e.target.value)} />
-      <div className="status-todos">
-        <div onClick={() => setTodoStatus("All")}>
-          <input type="checkbox" checked={todoStatus == "All"} />
-          All
-        </div>
-        <div onClick={() => setTodoStatus("Completed")}>
-          <input type="checkbox" checked={todoStatus == "Completed"} />
-          Completed
-        </div>
-        <div onClick={() => setTodoStatus("Pending")}>
-          <input type="checkbox" checked={todoStatus == "Pending"} />
-          Pending
-        </div>
-      </div>
+      <TodosStatus todoStatus={todoStatus} setTodoStatus={setTodoStatus} />
       {filteredData?.map((todo) => (
         <TodoCard key={todo.id} todo={todo} />
       ))}
